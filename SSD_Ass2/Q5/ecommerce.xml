@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseSchema>
+  <databaseName>MyEcommerceDB</databaseName>
+  <tables>
+    <table name="Users">
+      <description>Stores user account information.</description>
+      <columns>
+        <column>
+          <name>UserID</name>
+          <dataType>INT</dataType>
+          <isPrimaryKey>true</isPrimaryKey>
+          <description>Unique identifier for each user.</description>
+        </column>
+        <column>
+          <name>Username</name>
+          <dataType>VARCHAR(50)</dataType>
+          <isPrimaryKey>false</isPrimaryKey>
+          <description>User's login name.</description>
+        </column>
+        <column>
+          <name>Email</name>
+          <dataType>VARCHAR(100)</dataType>
+          <isPrimaryKey>false</isPrimaryKey>
+          <description>User's email address.</description>
+        </column>
+      </columns>
+    </table>
+    <table name="Products">
+      <description>Stores product information.</description>
+      <columns>
+        <column>
+          <name>ProductID</name>
+          <dataType>INT</dataType>
+          <isPrimaryKey>true</isPrimaryKey>
+          <description>Unique ID for each product.</description>
+        </column>
+        <column>
+          <name>ProductName</name>
+          <dataType>VARCHAR(100)</dataType>
+          <isPrimaryKey>false</isPrimaryKey>
+          <description>Name of the product.</description>
+        </column>
+        <column>
+          <name>Price</name>
+          <dataType>DECIMAL(10, 2)</dataType>
+          <isPrimaryKey>false</isPrimaryKey>
+          <description>Price of the product.</description>
+        </column>
+      </columns>
+    </table>
+    <table name="Orders">
+      <description>Stores customer order information.</description>
+      <columns>
+        <column>
+          <name>OrderID</name>
+          <dataType>INT</dataType>
+          <isPrimaryKey>true</isPrimaryKey>
+          <description>Unique identifier for each order.</description>
+        </column>
+        <column>
+          <name>OrderDate</name>
+          <dataType>DATETIME</dataType>
+          <isPrimaryKey>false</isPrimaryKey>
+          <description>Date and time of the order.</description>
+        </column>
+        <column>
+          <name>UserID</name>
+          <dataType>INT</dataType>
+          <isPrimaryKey>false</isPrimaryKey>
+          <description>FK to the Users table.</description>
+        </column>
+      </columns>
+    </table>
+  </tables>
+  <relationships>
+    <relationship>
+      <fromTable>Orders</fromTable>
+      <fromColumn>UserID</fromColumn>
+      <toTable>Users</toTable>
+      <toColumn>UserID</toColumn>
+    </relationship>
+  </relationships>
+</databaseSchema>

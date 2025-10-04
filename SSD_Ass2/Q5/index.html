@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Data Dictionary & Relation Diagram</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Data Dictionary & Table Relations</h1>
+    <div class="header-actions">
+      <button id="download-html">Download HTML (Output)</button>
+      <button id="download-svg">Download Diagram SVG</button>
+      <button id="download-png">Download Diagram PNG</button>
+      <button id="print-pdf">Export PDF (Output as Image)</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar">
+      <label>Paste schema (JSON / XML / SQL / Text) or upload a file</label>
+      <textarea id="schema-input" placeholder="Paste JSON / XML / SQL here..."></textarea>
+      <input type="file" id="file" accept=".json,.xml,.sql,.txt" />
+      <div class="buttons">
+        <button id="generate" class="primary">Generate</button>
+        <button id="clear" class="muted">Clear</button>
+      </div>
+      <div class="hint">
+        <strong>Input rules (short)</strong>
+        <ul>
+          <li>JSON: <code>{"tables":[{name,description,columns:[{name,type,key,description,references}]}]}</code></li>
+          <li>XML: &lt;tables&gt;&lt;table name="..."&gt;&lt;column name="..." type="..." references="Table.Col"/&gt;&lt;/table&gt;</li>
+          <li>SQL: CREATE TABLE blocks with optional FOREIGN KEY ... REFERENCES ...</li>
+          <li>Text: simple "Table: Name | Desc" plus "- Col (TYPE, KEY) : Desc" (basic parsing)</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="output" class="output">
+      <section id="dictionary-wrap">
+        <h2>1. Data Dictionary</h2>
+        <div id="dictionary"></div>
+      </section>
+
+      <section id="diagram-wrap">
+        <h2>2. Table-Table Relation Diagram</h2>
+        <div id="diagram-area">
+          <svg id="links-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="boxes"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

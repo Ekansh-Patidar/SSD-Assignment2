@@ -1,0 +1,248 @@
+/* Reset default styles and set custom font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling with gradient background */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Main container with glass morphism effect */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+    width: 100%;
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Fade in animation keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Main title styling */
+h1 {
+    text-align: center;
+    color: #4a5568;
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+/* Subtitle styling */
+.subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* Game area container */
+.game-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Individual player card styling */
+.player-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* Hover effect for player cards */
+.player-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Player name heading */
+.player-name {
+    font-size: 1.5em;
+    color: #2d3748;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Choice buttons container */
+.choices {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+/* Individual choice button styling */
+.choice-btn {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Go button specific styling */
+.go-btn {
+    background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+    color: #1a202c;
+}
+
+/* Go button hover effect */
+.go-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(132, 250, 176, 0.4);
+}
+
+/* Stop button specific styling */
+.stop-btn {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: #1a202c;
+}
+
+/* Stop button hover effect */
+.stop-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(250, 112, 154, 0.4);
+}
+
+/* Selected choice display */
+.selected-choice {
+    font-size: 1.2em;
+    color: #4a5568;
+    margin: 10px 0;
+    min-height: 30px;
+}
+
+/* Play button styling */
+.play-btn {
+    display: block;
+    margin: 30px auto;
+    padding: 15px 40px;
+    font-size: 1.3em;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+/* Play button hover effect */
+.play-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Play button disabled state */
+.play-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+/* Result display section */
+.result {
+    background: #f7fafc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Result text styling */
+.result-text {
+    font-size: 1.3em;
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+/* Payoff display styling */
+.payoffs {
+    font-size: 1.1em;
+    color: #4a5568;
+}
+
+/* Statistics section */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Individual stat card */
+.stat-card {
+    background: #edf2f7;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Stat title styling */
+.stat-title {
+    font-size: 0.9em;
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+/* Stat value styling */
+.stat-value {
+    font-size: 1.8em;
+    color: #2d3748;
+    font-weight: bold;
+}
+
+/* Nash equilibrium explanation */
+.explanation {
+    background: #f0f4f8;
+    border-left: 4px solid #667eea;
+    padding: 15px;
+    margin-top: 30px;
+    border-radius: 5px;
+}
+
+/* Explanation title */
+.explanation h3 {
+    color: #4a5568;
+    margin-bottom: 10px;
+}
+
+/* Explanation text */
+.explanation p {
+    color: #718096;
+    line-height: 1.6;
+}
+
+/* Computer choice indicator */
+.computer-indicator {
+    background: #fef5e7;
+    color: #8b7355;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    margin-top: 10px;
+}

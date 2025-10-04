@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stoplight Game - Nash Equilibrium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚦 Stoplight Game</h1>
+        <p class="subtitle">A Nash Equilibrium Demonstration</p>
+        
+        <div class="game-area">
+            <div class="player-card">
+                <div class="player-name">👤 Human Player</div>
+                <div class="choices">
+                    <button class="choice-btn go-btn" onclick="setHumanChoice('Go')">Go</button>
+                    <button class="choice-btn stop-btn" onclick="setHumanChoice('Stop')">Stop</button>
+                </div>
+                <div class="selected-choice" id="human-choice">Select your choice</div>
+            </div>
+            
+            <div class="player-card">
+                <div class="player-name">🤖 Computer Player</div>
+                <div class="selected-choice" id="computer-choice" style="margin-top: 50px;">Waiting...</div>
+                <div class="computer-indicator">Computer uses random strategy</div>
+            </div>
+        </div>
+        
+        <button class="play-btn" id="play-btn" onclick="playGame()" disabled>Play Round</button>
+        
+        <div class="result" id="result">
+            <div class="result-text">Make your choice and click Play!</div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-title">Games Played</div>
+                <div class="stat-value" id="games-played">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Human Wins</div>
+                <div class="stat-value" id="human-wins">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-title">Computer Wins</div>
+                <div class="stat-value" id="computer-wins">0</div>
+            </div>
+        </div>
+        
+        <div class="explanation">
+            <h3>📚 About Nash Equilibrium</h3>
+            <p>
+                In this Stoplight Game, two drivers meet at an intersection. Each must decide to "Go" or "Stop".
+                The payoff matrix is:<br><br>
+                <strong>• Both Stop:</strong> (0, 0) - Safe but no progress<br>
+                <strong>• Both Go:</strong> (-10, -10) - Crash! Worst outcome<br>
+                <strong>• One Goes, One Stops:</strong> (1, -1) - One benefits, one waits<br><br>
+                <strong>Nash Equilibria:</strong> (Go, Stop) and (Stop, Go) - neither player benefits from changing their strategy unilaterally.
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

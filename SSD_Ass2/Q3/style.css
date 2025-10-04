@@ -1,0 +1,86 @@
+/* --------- Base --------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Quicksand", sans-serif;
+  background: #f8f9fa;
+  color: #222;
+}
+
+/* Layout Container */
+.workspace {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Panel Wrapper */
+.panel {
+  background: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Common grid style */
+#puzzleGrid,
+#tray {
+  width: 480px;
+  height: 480px;
+  display: grid;
+  background: #fff;
+  border: 2px solid #333;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Prevent pieces from overflowing */
+}
+
+
+/* Puzzle Slots */
+.slot {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Puzzle Pieces */
+.piece {
+  background-size: cover;
+  background-repeat: no-repeat;
+  cursor: grab;
+  user-select: none;
+  border: 1px solid #aaa;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.piece.dragging {
+  transform: scale(1.05);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+  cursor: grabbing;
+}
+
+/* Correct Placement */
+.slot.correct {
+  outline: 3px solid #28a745;
+  outline-offset: -3px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .workspace {
+    flex-direction: column;
+    align-items: center;
+  }
+}
